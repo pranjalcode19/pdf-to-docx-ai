@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        VERSION: "1.0.0"
+    ports:
+      - "8002:8002"
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
